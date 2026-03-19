@@ -1,0 +1,1 @@
+I need an applicaiton which will parse several XMLTV sources into a channel-based json EPG. I have a JSON file which specifies which XMLTV sources to use for each channel. The difficulty is to correctly splice programs from multiple sources because some sources are more detailed than others or are updated less frequenetly, etc.
