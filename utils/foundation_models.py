@@ -1,4 +1,3 @@
-from re import A
 import dspy
 from dataclasses import dataclass
 from settings import AppSettings
@@ -45,28 +44,22 @@ CLAUDE_HAIKU_4_5 = FoundationModel(
     output_tokens = 5.0,
 )
 
-KIMI_K2_5 = FoundationModel(
-    name='moonshotai/kimi-k2.5',
-    input_tokens = 0.45,
-    output_tokens = 2.25,
+KIMI_K2_6 = FoundationModel(
+    name='moonshotai/kimi-k2.6',
+    input_tokens = 0.74,
+    output_tokens = 3.49,
 )
 
-DEEPSEEK_V3_2 = FoundationModel(
-    name='deepseek/deepseek-v3.2',
-    input_tokens = 0.25,
-    output_tokens = 0.40,
+DEEPSEEK_V4_PRO = FoundationModel(
+    name='deepseek/deepseek-v4-pro',
+    input_tokens = 0.435,
+    output_tokens = 0.87,
 )
 
-DEEPSEEK_R1 = FoundationModel(
-    name = 'deepseek/deepseek-r1-0528',
-    input_tokens = 0.50,
-    output_tokens = 2.15,
-)
-
-QWEN_3_5_397B = FoundationModel(
-    name='qwen/qwen3.5-397b-a17b',
-    input_tokens = 0.39,
-    output_tokens = 2.34,
+QWEN_3_6_PLUS = FoundationModel(
+    name='qwen/qwen3.6-plus',
+    input_tokens = 0.325,
+    output_tokens = 1.95,
 )
 
 
@@ -77,6 +70,7 @@ def opus_orchestration_model(temperature: float = 0.4, max_tokens: int = 2048):
         max_tokens = max_tokens,
         api_key = AppSettings.openrouter_api_key,
         api_base = AppSettings.openrouter_base_url,
+        timeout = 600,
     )
 
 
@@ -87,6 +81,7 @@ def sonnet_orchestration_model(temperature: float = 0.4, max_tokens: int = 2048)
         max_tokens = max_tokens,
         api_key = AppSettings.openrouter_api_key,
         api_base = AppSettings.openrouter_base_url,
+        timeout = 600,
     )
 
 
@@ -97,45 +92,41 @@ def haiku_orchestration_model(temperature: float = 0.4, max_tokens: int = 2048):
         max_tokens = max_tokens,
         api_key = AppSettings.openrouter_api_key,
         api_base = AppSettings.openrouter_base_url,
+        timeout = 600,
     )
 
 
 def kimi_worker_model(temperature: float = 0.4, max_tokens: int = 10_000):
     return dspy.LM(
-        model = KIMI_K2_5.openrouter_identifier,
-        temperature = temperature,
-        max_tokens = max_tokens,
-        api_key = AppSettings.openrouter_api_key,
-        api_base = AppSettings.openrouter_base_url,
-    )
-
-
-def qwen_worker_model(temperature: float = 0.4, max_tokens: int = 10_000):
-    return dspy.LM(
-        model = QWEN_3_5_397B.openrouter_identifier,
+        model = KIMI_K2_6.openrouter_identifier,
         temperature = temperature,
         max_tokens = max_tokens,
         api_key = AppSettings.openrouter_api_key,
         api_base = AppSettings.openrouter_base_url,
         cache = False,
+        timeout = 600,
+    )
+
+
+def qwen_worker_model(temperature: float = 0.4, max_tokens: int = 10_000):
+    return dspy.LM(
+        model = QWEN_3_6_PLUS.openrouter_identifier,
+        temperature = temperature,
+        max_tokens = max_tokens,
+        api_key = AppSettings.openrouter_api_key,
+        api_base = AppSettings.openrouter_base_url,
+        cache = True,
+        timeout = 600,
     )
 
 
 def deepseek_worker_model(temperature: float = 0.4, max_tokens: int = 10_000):
     return dspy.LM(
-        model = DEEPSEEK_V3_2.openrouter_identifier,
+        model = DEEPSEEK_V4_PRO.openrouter_identifier,
         temperature = temperature,
         max_tokens = max_tokens,
         api_key = AppSettings.openrouter_api_key,
         api_base = AppSettings.openrouter_base_url,
-    )
-
-
-def deepseek_r1_worker_model(temperature: float = 0.4, max_tokens: int = 10_000):
-    return dspy.LM(
-        model = DEEPSEEK_R1.openrouter_identifier,
-        temperature = temperature,
-        max_tokens = max_tokens,
-        api_key = AppSettings.openrouter_api_key,
-        api_base = AppSettings.openrouter_base_url,
+        timeout = 600,
+        cache = False,
     )

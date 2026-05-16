@@ -1,0 +1,138 @@
+{
+  "purpose": "Entrypoint that starts the terminal calculator application and handles cleanup on exit.",
+  "justification": "The plan requires a terminal-based calculator using Textualize. The entrypoint function is necessary to bootstrap the Textual app and enforce the constraint that state is not persisted between sessions by resetting on exit.",
+  "component_name": "main",
+  "expected_inputs": [],
+  "expected_outputs": [],
+  "inline_responsibilities": [
+    "Start the Textual application",
+    "Reset application state and history after the app exits"
+  ],
+  "delegated_responsibilities": [
+    "Display chat-style interface and history",
+    "Evaluate mathematical expressions using sympy",
+    "Parse degree/radian suffixes",
+    "Handle user input and auto-scrolling",
+    "Show error messages",
+    "Maintain input focus"
+  ],
+  "internal_id": "2157a28b-03c6-4294-be7d-1db53f458497",
+  "id": "c0",
+  "level": 0,
+  "accepted": true,
+  "delegations": [
+    {
+      "child": {
+        "purpose": "Render a scrollable chat-style interface that displays user expressions and their evaluation results (or errors) as distinct messages, using a grayscale palette with at most two accent colors.",
+        "justification": "The project plan requires a “scrollable chat interface with user input/result pairs” as a display behavior. This component exists solely to fulfill that visual requirement, adhering to the Textualize framework and styling constraints without incorporating any computational logic. As a leaf node, it directly implements all necessary display functionality.",
+        "component_name": "chat_history_display",
+        "expected_inputs": [
+          "expression (str)",
+          "evaluation_result (str)"
+        ],
+        "expected_outputs": [],
+        "inline_responsibilities": [
+          "Render a scrollable container of chat messages with distinct styling for user entries and results/errors",
+          "Apply grayscale styling and up to two accent colors for result highlights",
+          "Automatically scroll to the bottom when a new message is added",
+          "Manage the list of displayed messages, adding new entries as they arrive"
+        ],
+        "delegated_responsibilities": [],
+        "internal_id": "7f5c9ae1-5e05-4513-a0c4-ce02552aa4af",
+        "id": "c1",
+        "level": 1,
+        "accepted": true,
+        "delegations": []
+      },
+      "requirements": [
+        "Display chat-style interface and history"
+      ]
+    },
+    {
+      "child": {
+        "purpose": "Evaluates a mathematical expression string using sympy and returns the computed result or an error message.",
+        "justification": "The project plan requires a terminal calculator that evaluates expressions via sympy with automatic syntax validation. This component fulfills that core computational behavior, ensuring that valid sympy expressions are safely evaluated and that errors are caught without crashing the application.",
+        "component_name": "expression_evaluator",
+        "expected_inputs": [
+          "expression_string: str (a sympy-compatible mathematical expression, with any degree/radian suffixes already resolved)"
+        ],
+        "expected_outputs": [
+          "result_or_error: str (the evaluated result as a string, or an error description if evaluation fails)"
+        ],
+        "inline_responsibilities": [
+          "Parse the input string into a sympy expression using sympy's parsing utilities",
+          "Evaluate the expression numerically (e.g., using evalf) to obtain a numeric result",
+          "Catch any exceptions (syntax errors, evaluation errors) and return an appropriate error message",
+          "Return the result as a string"
+        ],
+        "delegated_responsibilities": [],
+        "internal_id": "f136ea87-84ca-432f-95b6-a1df8bbe89f2",
+        "id": "c2",
+        "level": 1,
+        "accepted": true,
+        "delegations": []
+      },
+      "requirements": [
+        "Evaluate mathematical expressions using sympy"
+      ]
+    },
+    {
+      "child": {
+        "purpose": "Transform user‑provided mathematical expressions containing \"degree\" or \"radian\" suffixes into an equivalent expression where all angles are expressed in radians, suitable for direct evaluation by sympy.",
+        "justification": "The project plan mandates angle units via \"degree\"/\"radian\" suffixes but sympy does not natively recognise them. A dedicated parsing component is therefore necessary to pre‑process expressions before sympy evaluation, ensuring the constraint is satisfied without adding noise to the main evaluation logic.",
+        "component_name": "angle_unit_suffix_parser",
+        "expected_inputs": [
+          "user_input_expression"
+        ],
+        "expected_outputs": [
+          "sympy_compatible_expression"
+        ],
+        "inline_responsibilities": [
+          "Detect numeric values followed by the case‑insensitive word 'degree' (with optional whitespace)",
+          "Detect numeric values followed by the case‑insensitive word 'radian' (with optional whitespace)",
+          "Replace each 'degree'‑suffixed occurrence with a parenthesised expression multiplying the number by pi/180",
+          "Replace each 'radian'‑suffixed occurrence with the number alone (stripping the suffix)",
+          "Ensure the resulting string is syntactically correct and all original non‑angle parts remain unchanged"
+        ],
+        "delegated_responsibilities": [],
+        "internal_id": "97cbd38d-91f2-4775-a3c0-e5c510a77133",
+        "id": "c3",
+        "level": 1,
+        "accepted": true,
+        "delegations": []
+      },
+      "requirements": [
+        "Parse degree/radian suffixes"
+      ]
+    },
+    {
+      "child": {
+        "purpose": "Handles user input from the terminal and manages auto-scrolling of the chat history.",
+        "justification": "The plan requires a chat-style interface where user input is captured and history auto-scrolls. This component fulfills that by directly managing input events and scroll behavior, keeping the interface responsive without mixing evaluation or display logic. As a leaf node, it performs all its duties inline and does not delegate further.",
+        "component_name": "input_handler",
+        "expected_inputs": [
+          "History container widget reference"
+        ],
+        "expected_outputs": [
+          "User expression string"
+        ],
+        "inline_responsibilities": [
+          "Capture user input from Textual Input widget",
+          "Detect expression submission on Enter key",
+          "Clear input field after submission",
+          "Maintain input focus at bottom of interface",
+          "Scroll the history container to the bottom when new content is added"
+        ],
+        "delegated_responsibilities": [],
+        "internal_id": "4ec672a1-ab5d-4f4d-8d81-d300026f7aff",
+        "id": "c4",
+        "level": 1,
+        "accepted": true,
+        "delegations": []
+      },
+      "requirements": [
+        "Handle user input and auto-scrolling"
+      ]
+    }
+  ]
+}

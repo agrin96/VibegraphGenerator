@@ -1,0 +1,3 @@
+def main() -> None:
+    """Start the terminal calculator application."""
+    ...

@@ -6,10 +6,9 @@ _SENTINAL: Any = object()
 
 
 class _AppSettings(BaseSettings):
-    model_config = SettingsConfigDict(env_file='.env')
-    name: str = 'boogawooga'
+    model_config = SettingsConfigDict(env_file=".env")
     openrouter_api_key: str = _SENTINAL
-    openrouter_base_url: str = 'https://openrouter.ai/api/v1'
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
 
 
 AppSettings = _AppSettings()

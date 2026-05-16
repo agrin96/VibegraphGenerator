@@ -8,4 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
-generated/*
+
+mlflow.sqlite
+.coverage
+test_results.json
+coverage.json
+trajectory.json
+mlartifacts
+
