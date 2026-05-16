@@ -1,5 +1,6 @@
 import asyncio
 import itertools
+import os
 import subprocess
 from typing import cast
 from pathlib import Path
@@ -40,6 +41,21 @@ class CodeGeneratorWorkspace:
             basepath = component_basepath,
             node_name = f'{component.component_name}_{component.id}',
         )
+
+        if self._component_paths.tests.exists():
+            for file in os.listdir(self._component_paths.tests):
+                if not file.startswith('test_implementation_') or not file.endswith('.py'):
+                    continue
+                    
+                fileid = int(file.replace('.py', '').rsplit('_', 1)[-1])
+                if fileid >= self._next_test_file:
+                    self._next_test_file = fileid + 1
+
+                self._test_files[f"t{fileid}"] = TestFile(
+                    location=self._component_paths.tests / file,
+                    id=f"t{fileid}",
+                    focus="Previously generated tests",
+                )
 
 
     @tool_method
